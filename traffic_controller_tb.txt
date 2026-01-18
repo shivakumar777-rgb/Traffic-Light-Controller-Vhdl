@@ -1,0 +1,42 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity traffic_controller_tb is
+end traffic_controller_tb;
+
+architecture Behavioral of traffic_controller_tb is
+
+    signal clk : STD_LOGIC := '0';
+    signal rst : STD_LOGIC := '1';
+
+    signal ns_red, ns_yellow, ns_green : STD_LOGIC;
+    signal ew_red, ew_yellow, ew_green : STD_LOGIC;
+
+begin
+
+    -- DUT INSTANTIATION
+    DUT: entity work.traffic_controller
+        port map (
+            clk => clk,
+            rst => rst,
+            ns_red => ns_red,
+            ns_yellow => ns_yellow,
+            ns_green => ns_green,
+            ew_red => ew_red,
+            ew_yellow => ew_yellow,
+            ew_green => ew_green
+        );
+
+    -- CLOCK GENERATION
+    clk <= not clk after 10 ns;
+
+    -- RESET PROCESS
+    process
+    begin
+        rst <= '1';
+        wait for 40 ns;
+        rst <= '0';
+        wait;
+    end process;
+
+end Behavioral;
